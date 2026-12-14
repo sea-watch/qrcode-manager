@@ -2,11 +2,16 @@ import AuthClient from "./AuthClient";
 
 export const dynamic = "force-dynamic";
 
-export default function AuthRedirectPage({
+export default async function AuthRedirectPage({
   searchParams
 }: {
-  searchParams: { callbackUrl?: string };
+  searchParams: Promise<{ callbackUrl?: string | string[] }>;
 }) {
-  const callbackUrl = searchParams.callbackUrl ?? "/admin";
-  return <AuthClient callbackUrl={callbackUrl} />;
+  const { callbackUrl } = await searchParams;
+  // Only allow same-origin relative paths; next-auth also checks this, but don't rely on it alone.
+  const target =
+    typeof callbackUrl === "string" && callbackUrl.startsWith("/") && !callbackUrl.startsWith("//")
+      ? callbackUrl
+      : "/admin";
+  return <AuthClient callbackUrl={target} />;
 }

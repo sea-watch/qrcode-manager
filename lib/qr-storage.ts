@@ -2,7 +2,7 @@ import { getStore } from "@netlify/blobs";
 import { randomUUID } from "crypto";
 
 import { generateCode, hashIp } from "./qrcode";
-import { validateTargetUrl } from "./validation";
+import { validateCode, validateName, validateSlug, validateTargetUrl } from "./validation";
 
 export type QRCodeRecord = {
   id: string;
@@ -124,9 +124,15 @@ export async function createQRCode(params: {
   const friendlySlug = params.friendlySlug?.trim() || null;
   const targetUrl = params.targetUrl.trim();
 
-  const validation = validateTargetUrl(targetUrl);
-  if (!validation.ok) {
-    return { error: validation.error, status: 400 } as const;
+  for (const validation of [
+    validateName(params.name),
+    validateTargetUrl(targetUrl),
+    validateCode(code),
+    friendlySlug ? validateSlug(friendlySlug) : ({ ok: true } as const)
+  ]) {
+    if (!validation.ok) {
+      return { error: validation.error, status: 400 } as const;
+    }
   }
 
   const codeKey = buildCodeKey(code);
@@ -184,6 +190,19 @@ export async function updateQRCode(params: {
 
   const { record, key } = found;
   const nextSlug = params.friendlySlug === undefined ? record.friendlySlug : params.friendlySlug;
+  const targetUrl = params.targetUrl?.trim() ?? record.targetUrl;
+
+  // Validate everything before touching the slug index, so a rejected update
+  // cannot leave the index pointing at a slug the record does not have.
+  for (const validation of [
+    params.name !== undefined ? validateName(params.name) : ({ ok: true } as const),
+    params.targetUrl !== undefined ? validateTargetUrl(targetUrl) : ({ ok: true } as const),
+    nextSlug && nextSlug !== record.friendlySlug ? validateSlug(nextSlug) : ({ ok: true } as const)
+  ]) {
+    if (!validation.ok) {
+      return { error: validation.error, status: 400 } as const;
+    }
+  }
 
   if (nextSlug !== record.friendlySlug) {
     if (nextSlug) {
@@ -199,14 +218,6 @@ export async function updateQRCode(params: {
 
     if (nextSlug) {
       await indexStore().setJSON(buildSlugKey(nextSlug), { key });
-    }
-  }
-
-  const targetUrl = params.targetUrl?.trim() ?? record.targetUrl;
-  if (params.targetUrl !== undefined) {
-    const validation = validateTargetUrl(targetUrl);
-    if (!validation.ok) {
-      return { error: validation.error, status: 400 } as const;
     }
   }
 
@@ -278,11 +289,37 @@ export async function recordVisit(params: {
   };
 
   await visitsStore().setJSON(buildVisitKey(params.qrCodeId, visitedAt), visit);
+  await incrementVisits(params.qrCodeId);
+}
 
-  const stats = await getStatsFor(params.qrCodeId);
-  await statsStore().setJSON(buildStatsKey(params.qrCodeId), {
-    visits: stats.visits + 1
-  });
+const MAX_INCREMENT_ATTEMPTS = 12;
+
+// Compare-and-swap on the blob's ETag, so concurrent scans don't overwrite each
+// other's increments (a plain read-then-write loses updates under load).
+async function incrementVisits(qrCodeId: string) {
+  const store = statsStore();
+  const key = buildStatsKey(qrCodeId);
+
+  for (let attempt = 0; attempt < MAX_INCREMENT_ATTEMPTS; attempt++) {
+    const current = await store.getWithMetadata(key, { type: "json" });
+    const visits = ((current?.data as QRStats | undefined)?.visits ?? 0) + 1;
+
+    const result =
+      current?.etag
+        ? await store.setJSON(key, { visits }, { onlyIfMatch: current.etag })
+        : await store.setJSON(key, { visits }, { onlyIfNew: true });
+
+    if (result.modified) {
+      return;
+    }
+
+    // Lost the race: exponential backoff with full jitter, capped at 200ms.
+    await new Promise((resolve) => setTimeout(resolve, Math.random() * Math.min(200, 10 * 2 ** attempt)));
+  }
+
+  // The visit itself is already stored, so the count can be rebuilt from the
+  // visit blobs if this ever happens.
+  console.error(`Failed to increment visit counter for ${qrCodeId} after ${MAX_INCREMENT_ATTEMPTS} attempts`);
 }
 
 export async function listRecentVisits(qrCodeId: string, limit = 50) {
