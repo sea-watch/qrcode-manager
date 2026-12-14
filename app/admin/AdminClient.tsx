@@ -38,6 +38,7 @@ export default function AdminClient({ initialData }: { initialData: QRCodeRecord
   const [baseUrl, setBaseUrl] = useState<string>("");
   const [activeQr, setActiveQr] = useState<{ src: string; name: string } | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
+  const [isSigningOut, setIsSigningOut] = useState(false);
 
   useEffect(() => {
     setBaseUrl(window.location.origin);
@@ -113,6 +114,31 @@ export default function AdminClient({ initialData }: { initialData: QRCodeRecord
     });
   };
 
+  const handleSignOut = () => {
+    setIsSigningOut(true);
+
+    void (async () => {
+      try {
+        const response = await fetch("/api/auth/federated-logout", {
+          method: "GET",
+          cache: "no-store"
+        });
+
+        if (!response.ok) {
+          throw new Error("Unable to prepare federated logout.");
+        }
+
+        const data = (await response.json()) as { url?: string };
+        const logoutUrl = data.url || "/";
+
+        await signOut({ redirect: false });
+        window.location.assign(logoutUrl);
+      } catch {
+        await signOut({ callbackUrl: "/" });
+      }
+    })();
+  };
+
   return (
     <main>
       <div className="page">
@@ -138,9 +164,9 @@ export default function AdminClient({ initialData }: { initialData: QRCodeRecord
               <span style={{ fontSize: "0.85rem", color: "var(--ink-soft)" }}>
                 Logged in as {session?.user?.email ?? "user"}
               </span>
-            <button className="button secondary" onClick={() => signOut({ callbackUrl: "/" })}>
-              Log out
-            </button>
+              <button className="button secondary" onClick={handleSignOut} disabled={isSigningOut}>
+                {isSigningOut ? "Logging out..." : "Log out"}
+              </button>
             </div>
           </div>
           <div className="stats">
