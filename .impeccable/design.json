@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T15:58:51+00:00",
+  "title": "Design System: QR Code Manager · Sea-Watch",
+  "extensions": {
+    "colorMeta": {
+      "navy": {
+        "role": "primary",
+        "displayName": "Deep Sea Navy",
+        "canonical": "#001f29",
+        "tonalRamp": [
+          "#172e36",
+          "#225565",
+          "#277e9a",
+          "#26aad5",
+          "#5ebad8",
+          "#93cbdc",
+          "#c4dee7",
+          "#eef4f6"
+        ],
+        "cssVar": "--navy"
+      },
+      "signal-yellow": {
+        "role": "primary",
+        "displayName": "Signal Yellow",
+        "canonical": "#ffe601",
+        "tonalRamp": [
+          "#363317",
+          "#655f22",
+          "#9a8f27",
+          "#d5c426",
+          "#d8cc5e",
+          "#dcd593",
+          "#e7e3c4",
+          "#f6f6ee"
+        ],
+        "cssVar": "--yellow"
+      },
+      "sky": {
+        "role": "secondary",
+        "displayName": "Rescue Sky",
+        "canonical": "#17affa",
+        "tonalRamp": [
+          "#172c36",
+          "#224f65",
+          "#27749a",
+          "#269bd5",
+          "#5eb0d8",
+          "#93c4dc",
+          "#c4dbe7",
+          "#eef4f6"
+        ],
+        "cssVar": "--sky"
+      },
+      "green": {
+        "role": "tertiary",
+        "displayName": "Safe Harbour Green",
+        "canonical": "#2f7d4b",
+        "tonalRamp": [
+          "#1c3023",
+          "#2d593d",
+          "#3b8656",
+          "#45b66e",
+          "#73c290",
+          "#a0d0b1",
+          "#cae0d2",
+          "#f0f5f1"
+        ],
+        "cssVar": "--green"
+      },
+      "green-light": {
+        "role": "tertiary",
+        "displayName": "Safe Harbour Tint",
+        "canonical": "#edf6f0",
+        "tonalRamp": [
+          "#1f2e24",
+          "#33543e",
+          "#457c57",
+          "#54a770",
+          "#7eb891",
+          "#a7c9b2",
+          "#cdddd2",
+          "#f0f4f2"
+        ],
+        "cssVar": "--green-light"
+      },
+      "red": {
+        "role": "tertiary",
+        "displayName": "Alarm Red",
+        "canonical": "#c4001a",
+        "tonalRamp": [
+          "#36171b",
+          "#65222b",
+          "#9a2736",
+          "#d5263e",
+          "#d85e6e",
+          "#dc939d",
+          "#e7c4c8",
+          "#f6eeef"
+        ],
+        "cssVar": "--red"
+      },
+      "red-deep": {
+        "role": "tertiary",
+        "displayName": "Alarm Red Deep",
+        "canonical": "#9e0015",
+        "tonalRamp": [
+          "#36171b",
+          "#65222b",
+          "#9a2736",
+          "#d5263e",
+          "#d85e6e",
+          "#dc939d",
+          "#e7c4c8",
+          "#f6eeef"
+        ]
+      },
+      "red-light": {
+        "role": "tertiary",
+        "displayName": "Alarm Tint",
+        "canonical": "#fff0f1",
+        "tonalRamp": [
+          "#361719",
+          "#652226",
+          "#9a272f",
+          "#d52632",
+          "#d85e66",
+          "#dc9398",
+          "#e7c4c6",
+          "#f6eeef"
+        ],
+        "cssVar": "--red-light"
+      },
+      "warm-ground": {
+        "role": "neutral",
+        "displayName": "Warm Ground",
+        "canonical": "#faf4ef",
+        "tonalRamp": [
+          "#32251b",
+          "#5d412a",
+          "#8c5d35",
+          "#bf783c",
+          "#c9976d",
+          "#d3b59d",
+          "#e2d4c8",
+          "#f5f2ef"
+        ],
+        "cssVar": "--ground"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7e7e7e",
+          "#9b9b9b",
+          "#b8b8b8",
+          "#d5d5d5",
+          "#f2f2f2"
+        ],
+        "cssVar": "--paper"
+      },
+      "navy-soft": {
+        "role": "neutral",
+        "displayName": "Soft Navy",
+        "canonical": "#3d5662",
+        "tonalRamp": [
+          "#21282b",
+          "#38474f",
+          "#4d6774",
+          "#61889b",
+          "#87a2af",
+          "#acbcc4",
+          "#cfd7db",
+          "#f1f3f4"
+        ],
+        "cssVar": "--navy-soft"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(0, 31, 41, 0.18)",
+        "cssVar": "--rule"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing headline only; 2.25rem under 760px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page title; 2rem under 760px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel headings; dialog (1.375rem) and empty-state (1.25rem) titles share the treatment."
+      },
+      "body-lg": {
+        "displayName": "Body Large",
+        "purpose": "Count summary and landing copy, tabular numerals in summaries."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text, inputs; buttons at 700."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form field labels; table body size."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Hints, signed-in line, small buttons at 700."
+      },
+      "label-sm": {
+        "displayName": "Label Small",
+        "purpose": "Table headers, mobile cell labels, status chips. Sentence case."
+      }
+    },
+    "shadows": [
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 4px #17affa",
+        "purpose": "Keyboard focus on inputs and the slug wrapper (elsewhere as a 4px sky outline). State only; the system has no elevation shadows."
+      }
+    ],
+    "rules": [
+      {
+        "name": "rule-heavy",
+        "value": "4px solid #001f29",
+        "purpose": "Panel frames, header bottom, logo box, table head, slab top, dialog, mobile row separators."
+      },
+      {
+        "name": "rule-medium",
+        "value": "2px solid #001f29",
+        "purpose": "Inputs, slug field, QR previews, small buttons, status chips."
+      },
+      {
+        "name": "rule-hairline",
+        "value": "1px solid rgba(0, 31, 41, 0.18)",
+        "purpose": "Table row dividers."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Button colour inversions."
+      },
+      {
+        "name": "duration-invert",
+        "value": "180ms",
+        "purpose": "Background, colour and border transitions on buttons; 0ms under prefers-reduced-motion."
+      },
+      {
+        "name": "copied-feedback",
+        "value": "1800ms",
+        "purpose": "How long a 'Copied' label swap stays before reverting."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "form-stack",
+        "value": "960px"
+      },
+      {
+        "name": "mobile",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Signal-yellow square action; inverts to white on hover, navy on press.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Save changes</button>",
+      "css": ".ds-btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px 22px; border: 4px solid var(--navy, #001f29); border-radius: 0; font-family: var(--font, Inter, sans-serif); font-weight: 700; font-size: 1rem; line-height: 1.2; cursor: pointer; transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn:focus-visible { outline: 4px solid var(--sky, #17affa); outline-offset: 0; } .ds-btn-primary { background: var(--yellow, #ffe601); color: var(--navy, #001f29); } .ds-btn-primary:hover { background: var(--paper, #ffffff); } .ds-btn-primary:active { background: var(--navy, #001f29); color: var(--paper, #ffffff); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White square button for row actions, Log out and Close; inverts to navy.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">Edit</button>",
+      "css": ".ds-btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px 22px; border: 4px solid var(--navy, #001f29); border-radius: 0; font-family: var(--font, Inter, sans-serif); font-weight: 700; font-size: 1rem; line-height: 1.2; cursor: pointer; transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn:focus-visible { outline: 4px solid var(--sky, #17affa); outline-offset: 0; } .ds-btn-secondary { background: var(--paper, #ffffff); color: var(--navy, #001f29); } .ds-btn-secondary:hover, .ds-btn-secondary:active { background: var(--navy, #001f29); color: var(--paper, #ffffff); }"
+    },
+    {
+      "name": "Danger Button (small)",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Red confirm-delete button, only inside the inline confirm.",
+      "html": "<button class=\"ds-btn ds-btn-small ds-btn-danger\">Delete</button>",
+      "css": ".ds-btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px 22px; border: 4px solid var(--navy, #001f29); border-radius: 0; font-family: var(--font, Inter, sans-serif); font-weight: 700; font-size: 1rem; line-height: 1.2; cursor: pointer; transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn:focus-visible { outline: 4px solid var(--sky, #17affa); outline-offset: 0; } .ds-btn-small { min-height: 36px; padding: 6px 12px; border-width: 2px; font-size: 0.875rem; gap: 6px; } .ds-btn-danger { background: var(--red, #c4001a); border-color: var(--red, #c4001a); color: var(--paper, #ffffff); } .ds-btn-danger:hover { background: #9e0015; border-color: #9e0015; }"
+    },
+    {
+      "name": "Slab CTA",
+      "kind": "custom",
+      "refersTo": "button-slab",
+      "description": "Full-width yellow slab forming a panel's bottom edge, label left, arrow right.",
+      "html": "<div class=\"ds-slab-panel\"><button class=\"ds-btn ds-slab\"><span>Create QR code</span><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></button></div>",
+      "css": ".ds-btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px 22px; border: 4px solid var(--navy, #001f29); border-radius: 0; font-family: var(--font, Inter, sans-serif); font-weight: 700; font-size: 1rem; line-height: 1.2; cursor: pointer; transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn:focus-visible { outline: 4px solid var(--sky, #17affa); outline-offset: 0; } .ds-slab-panel { background: var(--paper, #ffffff); border: 4px solid var(--navy, #001f29); max-width: 560px; } .ds-slab { width: 100%; min-height: 64px; justify-content: space-between; padding: 16px 32px; border: 0; border-top: 4px solid var(--navy, #001f29); font-size: 1.25rem; background: var(--yellow, #ffe601); color: var(--navy, #001f29); } .ds-slab:hover { background: var(--paper, #ffffff); } .ds-slab:active { background: var(--navy, #001f29); color: var(--paper, #ffffff); }"
+    },
+    {
+      "name": "Segmented Downloads",
+      "kind": "custom",
+      "refersTo": "button-small",
+      "description": "Small secondary buttons joined on a shared 2px rule.",
+      "html": "<div class=\"ds-seg\" role=\"group\"><button class=\"ds-btn ds-sm\">PNG</button><button class=\"ds-btn ds-sm\">JPG</button><button class=\"ds-btn ds-sm\">SVG</button><button class=\"ds-btn ds-sm\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"8\" y=\"8\" width=\"12\" height=\"12\"/><path d=\"M4 16V4h12\"/></svg>Copy</button></div>",
+      "css": ".ds-btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px 22px; border: 4px solid var(--navy, #001f29); border-radius: 0; font-family: var(--font, Inter, sans-serif); font-weight: 700; font-size: 1rem; line-height: 1.2; cursor: pointer; transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn:focus-visible { outline: 4px solid var(--sky, #17affa); outline-offset: 0; } .ds-seg { display: flex; } .ds-sm { min-height: 36px; padding: 6px 12px; border-width: 2px; font-size: 0.875rem; gap: 6px; background: var(--paper, #ffffff); color: var(--navy, #001f29); } .ds-sm + .ds-sm { margin-left: -2px; } .ds-sm:hover, .ds-sm:active { background: var(--navy, #001f29); color: var(--paper, #ffffff); } .ds-sm:focus-visible { position: relative; z-index: 1; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Bold label, 2px navy square input, soft-navy hint; sky ring on focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-label\">Destination URL</span><input class=\"ds-input\" placeholder=\"https://sea-watch.org/...\"><span class=\"ds-hint\">Where people land after scanning.</span></label>",
+      "css": ".ds-field { display: grid; gap: 8px; max-width: 360px; font-family: var(--font, Inter, sans-serif); color: var(--navy, #001f29); } .ds-label { font-weight: 700; font-size: 0.9375rem; } .ds-hint { font-size: 0.875rem; color: var(--navy-soft, #3d5662); } .ds-input { width: 100%; min-height: 48px; padding: 10px 14px; border: 2px solid var(--navy, #001f29); border-radius: 0; background: var(--paper, #ffffff); font: inherit; font-size: 1rem; color: inherit; } .ds-input::placeholder { color: #5f7480; } .ds-input:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--sky, #17affa); } .ds-input[aria-invalid=\"true\"] { border-color: var(--red, #c4001a); }"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "status-active",
+      "description": "Square chip with square dot: Active (green) or Paused (soft navy).",
+      "html": "<span class=\"ds-status ds-on\">Active</span> <span class=\"ds-status ds-off\">Paused</span>",
+      "css": ".ds-status { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; font-family: var(--font, Inter, sans-serif); font-size: 0.8125rem; font-weight: 700; white-space: nowrap; border: 2px solid currentColor; } .ds-status::before { content: \"\"; width: 8px; height: 8px; background: currentColor; } .ds-on { color: var(--green, #2f7d4b); background: var(--green-light, #edf6f0); } .ds-off { color: var(--navy-soft, #3d5662); background: var(--ground, #faf4ef); }"
+    },
+    {
+      "name": "Work Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "White panel framed by a 4px navy rule on the warm ground.",
+      "html": "<div class=\"ds-ground\"><section class=\"ds-panel\"><h2>All codes</h2><p>White paper, heavy navy frame, no radius, no shadow.</p></section></div>",
+      "css": ".ds-ground { background: var(--ground, #faf4ef); padding: 24px; } .ds-panel { background: var(--paper, #ffffff); border: 4px solid var(--navy, #001f29); padding: 24px 32px 32px; font-family: var(--font, Inter, sans-serif); color: var(--navy, #001f29); } .ds-panel h2 { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; } .ds-panel p { margin: 6px 0 0; color: var(--navy-soft, #3d5662); }"
+    },
+    {
+      "name": "Hanging Logo Header",
+      "kind": "nav",
+      "refersTo": "panel",
+      "description": "White header with 4px navy bottom rule; logo box hangs over the rule.",
+      "html": "<div class=\"ds-hdr-wrap\"><header class=\"ds-hdr\"><a class=\"ds-logo\" href=\"#\" aria-label=\"Home\"><svg viewBox=\"0 0 24 24\" width=\"48\" height=\"48\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"#17affa\" stroke-width=\"3\"/></svg></a><span class=\"ds-name\">QR Code Manager</span><button class=\"ds-btn ds-sm ds-out\">Log out</button></header></div>",
+      "css": ".ds-btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px 22px; border: 4px solid var(--navy, #001f29); border-radius: 0; font-family: var(--font, Inter, sans-serif); font-weight: 700; font-size: 1rem; line-height: 1.2; cursor: pointer; transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn:focus-visible { outline: 4px solid var(--sky, #17affa); outline-offset: 0; } .ds-hdr-wrap { background: var(--ground, #faf4ef); padding-bottom: 56px; } .ds-hdr { display: flex; align-items: center; gap: 20px; height: 76px; padding: 0 24px; background: var(--paper, #ffffff); border-bottom: 4px solid var(--navy, #001f29); font-family: var(--font, Inter, sans-serif); color: var(--navy, #001f29); } .ds-logo { align-self: flex-start; position: relative; z-index: 2; width: 112px; height: 112px; margin-bottom: -40px; display: grid; place-items: center; padding: 12px; background: var(--paper, #ffffff); border: 4px solid var(--navy, #001f29); border-top: 0; } .ds-name { font-weight: 700; font-size: 1.125rem; letter-spacing: -0.01em; } .ds-out { margin-left: auto; min-height: 36px; padding: 6px 12px; border-width: 2px; font-size: 0.875rem; background: var(--paper, #ffffff); color: var(--navy, #001f29); } .ds-out:hover { background: var(--navy, #001f29); color: var(--paper, #ffffff); }"
+    },
+    {
+      "name": "Form Error",
+      "kind": "custom",
+      "refersTo": "form-error",
+      "description": "Red-light box, 2px red rule, inline alert icon, 600-weight red text.",
+      "html": "<div class=\"ds-err\" role=\"alert\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v6M12 16.5v.5\"/></svg><span>The change could not be saved. Please try again.</span></div>",
+      "css": ".ds-err { display: flex; gap: 10px; align-items: flex-start; padding: 12px 16px; background: var(--red-light, #fff0f1); border: 2px solid var(--red, #c4001a); color: var(--red, #c4001a); font-weight: 600; font-family: var(--font, Inter, sans-serif); } .ds-err svg { flex-shrink: 0; margin-top: 1px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Sea-Watch Page Doing an Office Job",
+    "overview": "The tool borrows the visual language of sea-watch.org (a binding brand commitment) and applies it to a plain office tool: a create form, a table of codes, and a sign-in field. Navy ink on a warm off-white ground, white work panels framed by heavy navy rules, signal-yellow square buttons, and the sky-blue logo hanging from the header bar. Nothing is rounded, nothing casts a shadow, and depth comes from rule weight alone.\n\nDensity is moderate and deliberate. The audience is non-technical staff who use the tool now and then, so type is large, labels are bold and plain, and every action is a bordered button with a word on it. The world rejects the generic SaaS dashboard: rounded cards, stat tiles, soft shadows and a grey ground are all absent from the build and do not belong in it.\n\nMotion is limited to 180ms colour inversions on buttons. Confirmation feedback (such as \"Copied\") swaps the label in place instead of using toasts or overlays.",
+    "keyCharacteristics": [
+      "Warm off-white ground, white panels, navy 4px frame rules.",
+      "Signal-yellow actions that invert to white on hover and to navy on press.",
+      "Zero radius everywhere, no shadows; the only glow is the 4px sky focus ring.",
+      "Inter in four weights, with bold navy headings at tight tracking.",
+      "A hanging logo box and a full-width yellow slab CTA as the two signature moves."
+    ],
+    "rules": [
+      {
+        "name": "The Contrast-Over-Fidelity Rule",
+        "body": "Green and red are darkened from the site's #4ba66c and #f80000 to the recorded values so state text passes WCAG AA on its own light fills. Brand fidelity never overrides legible state text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sky Is Reserved Rule",
+        "body": "Sky blue appears only in the logo and the focus ring. A sky-blue button, link or chip breaks the world.",
+        "section": "colors"
+      },
+      {
+        "name": "The Print Is Black Rule",
+        "body": "Exported and previewed QR images stay pure black on white (the qrcode library defaults), never navy, so scanners and printers get maximum contrast.",
+        "section": "colors"
+      },
+      {
+        "name": "The Bold Means Label Rule",
+        "body": "Weight 700 marks headings, labels, buttons and numbers. Weights 500 and 600 appear only on secondary emphasis (optional markers, strong inline values, confirm prompts).",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Count Rule",
+        "body": "Scan counts and summary figures use tabular numerals; counts in the table are 1.125rem/700.",
+        "section": "typography"
+      },
+      {
+        "name": "The Fixed Grid Rule",
+        "body": "Tables declare their column widths. State changes inside a row (confirm, edit, copied) must not reflow neighbouring columns.",
+        "section": "layout"
+      },
+      {
+        "name": "The Rule-Weight Rule",
+        "body": "Depth is three rule weights: 4px navy (frames, header, table head, slab top), 2px navy (inputs, small controls, chips), 1px hairline (row dividers). Do not add a fourth weight or a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** frame every work surface with the 4px navy rule on a white panel over the warm ground (#faf4ef).",
+      "**Do** make the primary action signal yellow with navy text, inverting to white on hover and to navy on press.",
+      "**Do** keep every corner at 0px, including chips, dots and the dialog.",
+      "**Do** use the 4px sky focus ring (#17affa) for every focusable element.",
+      "**Do** use the darkened green (#2f7d4b) and red (#c4001a) for state text, never the site's lighter originals.",
+      "**Do** declare fixed column widths on tables so in-row state changes do not shift the grid.",
+      "**Do** keep QR images pure black on white for print.",
+      "**Do** show feedback in place (label swaps, inline confirms) instead of with toasts."
+    ],
+    "donts": [
+      "**Don't** add border-radius, box-shadows, stat tiles, or a grey ground; the brief rejected the SaaS-dashboard look.",
+      "**Don't** use sky blue for anything except the logo and focus.",
+      "**Don't** use green or red decoratively; they mean active/copied and destructive/error only.",
+      "**Don't** use a typeface other than Inter.",
+      "**Don't** tint exported QR codes navy or any brand colour."
+    ]
+  }
+}

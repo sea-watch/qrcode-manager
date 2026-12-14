@@ -14,10 +14,15 @@ export const authOptions: NextAuthOptions = {
     strategy: "jwt"
   },
   callbacks: {
-    jwt({ token }) {
+    jwt({ token, account }) {
+      if (account?.id_token) {
+        token.idToken = account.id_token;
+      }
+
       if (!token.csrf) {
         token.csrf = randomUUID();
       }
+
       return token;
     },
     session({ session, token }) {
