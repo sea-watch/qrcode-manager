@@ -24,7 +24,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const body = await request.json();
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
+  }
+
   const name = String(body.name ?? "").trim();
   const targetUrl = String(body.targetUrl ?? "").trim();
   const friendlySlug = body.friendlySlug ? String(body.friendlySlug).trim() : null;

@@ -3,7 +3,7 @@
 Admin backend to manage QR codes with Keycloak OIDC login, friendly URLs, and redirect tracking, backed by Netlify Blobs.
 
 ## Requirements
-- Node.js 20+
+- Node.js 24
 - Keycloak (OIDC client)
 
 ## Setup
@@ -29,3 +29,4 @@ For local development with Netlify Blobs, set `NETLIFY_SITE_ID` and `NETLIFY_AUT
   - `KEYCLOAK_ISSUER`
   - `KEYCLOAK_CLIENT_ID`
   - `KEYCLOAK_CLIENT_SECRET`
+  - `IP_HASH_SECRET` (optional, keys the hash of visitor IPs; defaults to `NEXTAUTH_SECRET`)

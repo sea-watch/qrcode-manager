@@ -16,8 +16,13 @@ export async function handleRedirect(where: { friendlySlug?: string; code?: stri
     return NextResponse.json({ error: "Inactive" }, { status: 410 });
   }
 
+  // Netlify sets x-nf-client-connection-ip itself; the first x-forwarded-for
+  // entry is client-controlled, so only use it as a fallback (e.g. local dev).
   const forwardedFor = request.headers.get("x-forwarded-for");
-  const ip = forwardedFor?.split(",")[0]?.trim() ?? request.headers.get("x-real-ip");
+  const ip =
+    request.headers.get("x-nf-client-connection-ip") ??
+    forwardedFor?.split(",")[0]?.trim() ??
+    request.headers.get("x-real-ip");
   const userAgent = request.headers.get("user-agent");
   const referrer = request.headers.get("referer");
 

@@ -2,7 +2,7 @@ import { getStore } from "@netlify/blobs";
 import { randomUUID } from "crypto";
 
 import { generateCode, hashIp } from "./qrcode";
-import { validateTargetUrl } from "./validation";
+import { validateCode, validateName, validateSlug, validateTargetUrl } from "./validation";
 
 export type QRCodeRecord = {
   id: string;
@@ -124,9 +124,15 @@ export async function createQRCode(params: {
   const friendlySlug = params.friendlySlug?.trim() || null;
   const targetUrl = params.targetUrl.trim();
 
-  const validation = validateTargetUrl(targetUrl);
-  if (!validation.ok) {
-    return { error: validation.error, status: 400 } as const;
+  for (const validation of [
+    validateName(params.name),
+    validateTargetUrl(targetUrl),
+    validateCode(code),
+    friendlySlug ? validateSlug(friendlySlug) : ({ ok: true } as const)
+  ]) {
+    if (!validation.ok) {
+      return { error: validation.error, status: 400 } as const;
+    }
   }
 
   const codeKey = buildCodeKey(code);
@@ -184,6 +190,19 @@ export async function updateQRCode(params: {
 
   const { record, key } = found;
   const nextSlug = params.friendlySlug === undefined ? record.friendlySlug : params.friendlySlug;
+  const targetUrl = params.targetUrl?.trim() ?? record.targetUrl;
+
+  // Validate everything before touching the slug index, so a rejected update
+  // cannot leave the index pointing at a slug the record does not have.
+  for (const validation of [
+    params.name !== undefined ? validateName(params.name) : ({ ok: true } as const),
+    params.targetUrl !== undefined ? validateTargetUrl(targetUrl) : ({ ok: true } as const),
+    nextSlug && nextSlug !== record.friendlySlug ? validateSlug(nextSlug) : ({ ok: true } as const)
+  ]) {
+    if (!validation.ok) {
+      return { error: validation.error, status: 400 } as const;
+    }
+  }
 
   if (nextSlug !== record.friendlySlug) {
     if (nextSlug) {
@@ -199,14 +218,6 @@ export async function updateQRCode(params: {
 
     if (nextSlug) {
       await indexStore().setJSON(buildSlugKey(nextSlug), { key });
-    }
-  }
-
-  const targetUrl = params.targetUrl?.trim() ?? record.targetUrl;
-  if (params.targetUrl !== undefined) {
-    const validation = validateTargetUrl(targetUrl);
-    if (!validation.ok) {
-      return { error: validation.error, status: 400 } as const;
     }
   }
 
